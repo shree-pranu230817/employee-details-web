@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Industrial EDMS | Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Login Screen -->
+    <div id="login-screen" class="screen active">
+        <div class="login-container">
+            <div class="login-box">
+                <div class="login-header">
+                    <i class="fas fa-users-gear logo-icon"></i>
+                    <h1>Industrial EDMS</h1>
+                    <p>Welcome back! Please login to your account.</p>
+                </div>
+                <div id="login-view">
+                    <form id="login-form">
+                        <div class="input-group">
+                            <label for="username">Username</label>
+                            <div class="input-wrapper">
+                                <i class="fas fa-user"></i>
+                                <input type="text" id="username" placeholder="Enter username" required>
+                            </div>
+                        </div>
+                        <div class="input-group">
+                            <label for="password">Password</label>
+                            <div class="input-wrapper">
+                                <i class="fas fa-lock"></i>
+                                <input type="password" id="password" placeholder="Enter password" required>
+                            </div>
+                        </div>
+                        <div class="form-options">
+                            <label><input type="checkbox"> Remember me</label>
+                            <a href="#">Forgot password?</a>
+                        </div>
+                        <button type="submit" class="btn-primary">Login to System</button>
+                    </form>
+                    <div class="toggle-auth">
+                        <p>Don't have an account? <a href="#" id="show-signup">Sign up here</a></p>
+                    </div>
+                </div>
+
+                <div id="signup-view" style="display: none;">
+                    <form id="signup-form">
+                        <div class="input-group">
+                            <label for="signup-name">Full Name</label>
+                            <div class="input-wrapper">
+                                <i class="fas fa-id-card"></i>
+                                <input type="text" id="signup-name" placeholder="Enter your name" required>
+                            </div>
+                        </div>
+                        <div class="input-group">
+                            <label for="signup-username">Username</label>
+                            <div class="input-wrapper">
+                                <i class="fas fa-user"></i>
+                                <input type="text" id="signup-username" placeholder="Choose a username" required>
+                            </div>
+                        </div>
+                        <div class="input-group">
+                            <label for="signup-password">Password</label>
+                            <div class="input-wrapper">
+                                <i class="fas fa-lock"></i>
+                                <input type="password" id="signup-password" placeholder="Create a password" required>
+                            </div>
+                        </div>
+                        <div class="input-group">
+                            <label for="signup-role">Role</label>
+                            <div class="input-wrapper">
+                                <i class="fas fa-user-tag"></i>
+                                <select id="signup-role" required>
+                                    <option value="Employee">Employee</option>
+                                    <option value="HR">HR</option>
+                                    <option value="Admin">Admin</option>
+                                </select>
+                            </div>
+                        </div>
+                        <button type="submit" class="btn-primary">Create Account</button>
+                    </form>
+                    <div class="toggle-auth">
+                        <p>Already have an account? <a href="#" id="show-login">Login here</a></p>
+                    </div>
+                </div>
+
+                <div class="login-footer">
+                    <p>Demo Roles: <span>admin</span> | <span>hr</span> | <span>employee</span></p>
+                </div>
+            </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Dashboard Application -->
+    <div id="main-app" class="screen">
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <i class="fas fa-users-gear logo-icon"></i>
+                <h2>EDMS Pro</h2>
+            </div>
+            <nav class="sidebar-nav">
+                <ul>
+                    <li class="active" data-page="dashboard"><i class="fas fa-chart-line"></i> Dashboard</li>
+                    <li data-page="employees"><i class="fas fa-user-tie"></i> Employees</li>
+                    <li data-page="attendance"><i class="fas fa-calendar-check"></i> Attendance</li>
+                    <li data-page="logs" class="admin-only"><i class="fas fa-history"></i> Activity Logs</li>
+                    <li data-page="settings"><i class="fas fa-cog"></i> Settings</li>
+                </ul>
+            </nav>
+            <div class="sidebar-footer">
+                <div class="user-info">
+                    <img src="https://i.pravatar.cc/150?u=admin" alt="User" id="current-user-img">
+                    <div class="user-details">
+                        <h4 id="current-user-name">John Doe</h4>
+                        <p id="current-user-role">Administrator</p>
+                    </div>
+                </div>
+                <button id="logout-btn" class="btn-logout"><i class="fas fa-sign-out-alt"></i></button>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            <header class="content-header">
+                <div class="search-bar">
+                    <i class="fas fa-search"></i>
+                    <input type="text" id="global-search" placeholder="Search employees, records, logs...">
+                </div>
+                <div class="header-actions">
+                    <button class="btn-icon"><i class="fas fa-bell"></i><span class="badge">3</span></button>
+                    <button class="btn-icon"><i class="fas fa-moon"></i></button>
+                    <button class="btn-add admin-hr-only" id="add-employee-btn"><i class="fas fa-plus"></i> Add Employee</button>
+                </div>
+            </header>
+
+            <div id="page-content" class="page-container">
+                <!-- Content will be injected here via JavaScript -->
+            </div>
+        </main>
+    </div>
+
+    <!-- Modals -->
+    <div id="modal-container" class="modal-overlay">
+        <div class="modal-content">
+            <button class="modal-close"><i class="fas fa-times"></i></button>
+            <div id="modal-body"></div>
+        </div>
+    </div>
+
+    <!-- Notification Container -->
+    <div id="notification-container"></div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
